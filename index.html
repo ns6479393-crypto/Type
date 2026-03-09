@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Machine</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#1f1f1f;
+    font-family:monospace;
+}
+
+/* MACHINE */
+
+.machine{
+    width:420px;
+    height:300px;
+    background:#2b2b2b;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    cursor:pointer;
+    position:relative;
+}
+
+.screen{
+    margin-top:30px;
+    width:300px;
+    height:80px;
+    background:black;
+    color:#00ff88;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    font-size:18px;
+}
+
+.slot{
+    margin-top:20px;
+    width:260px;
+    height:12px;
+    background:#111;
+    border-radius:5px;
+}
+
+/* BILL */
+
+.bill{
+    position:absolute;
+    top:150px;
+    width:260px;
+    background:white;
+    text-align:center;
+    padding:20px;
+    border-radius:4px;
+    transform:translateY(-120px);
+    transition:transform 4s ease;
+    font-size:18px;
+    line-height:1.6;
+}
+
+.machine.active .bill{
+    transform:translateY(100px);
+}
+
+h1{
+    font-size:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="machine" onclick="printBill()">
+
+<div class="screen">
+Tap Machine To Print Bill
+</div>
+
+<div class="slot"></div>
+
+<div class="bill" id="bill">
+<h1>🧾 RECEIPT</h1>
+--------------------------------
+<br>
+🎉 Happiest Birthday<br>
+<strong>Dushyant</strong> 🎂
+<br><br>
+Wishing you an amazing year ahead!
+<br>
+--------------------------------
+</div>
+
+</div>
+
+<audio id="sound">
+<source src="https://www.soundjay.com/mechanical/printer-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function printBill(){
+    document.querySelector(".machine").classList.add("active")
+    document.getElementById("sound").play()
+}
+
+</script>
+
+</body>
+  </html>
